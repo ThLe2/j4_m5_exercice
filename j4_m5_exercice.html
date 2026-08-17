@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice d'entraînement — module 5</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;
+ -webkit-user-select:none;-moz-user-select:none;user-select:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+.consigne{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:26px 0 8px;font-size:15px}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.etiq{display:inline-block;background:var(--prune-clair);color:var(--prune-fonce);font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:11px;font-weight:700;margin-bottom:10px}
+.enonce{font-weight:700;color:var(--vert);font-size:16.5px;margin:0 0 12px}
+.scenario{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{margin:7px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--filet);
+ border-radius:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opts label:hover{border-color:var(--accent);background:#FDF9FC}
+.opts input{margin-top:4px;accent-color:var(--prune);flex:0 0 auto}
+.opts label.bonne{border-color:var(--ok);background:#F1F8F3}
+.opts label.mauvaise{border-color:var(--ko);background:#FBF2F2}
+.fb{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14.7px;display:none}
+.fb.on{display:block}
+.fb.j{background:#F1F8F3;border-left:4px solid var(--ok)}
+.fb.n{background:#FBF2F2;border-left:4px solid var(--ko)}
+.fb .verdict{font-weight:800;display:block;margin-bottom:5px}
+.fb.j .verdict{color:var(--ok)}.fb.n .verdict{color:var(--ko)}
+.ref{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gris-moyen);font-style:italic}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.principal{background:var(--prune);color:#fff}
+button.principal:hover{background:var(--prune-fonce)}
+button.principal:disabled{background:#D9CBD5;color:#fff;cursor:not-allowed}
+button.secondaire{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--prune)}
+.barre-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.bilan{display:none;margin:28px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--filet);background:#fff}
+.bilan.on{display:block}
+.bilan .tete{padding:20px 24px;color:#fff;text-align:center}
+.bilan .tete .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.bilan .tete .lib{font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.bilan .corps{padding:18px 24px;font-size:15px}
+.progression{height:7px;background:var(--filet);border-radius:4px;overflow:hidden;margin:22px 0 4px}
+.progression i{display:block;height:100%;background:var(--prune);width:0;transition:width .3s}
+.compteur{font-size:12.5px;color:var(--gris-moyen);text-align:right}
+input[type=number]{font-family:inherit;font-size:15.5px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--vert);font-weight:700;width:130px;
+ -webkit-user-select:text;-moz-user-select:text;user-select:text}
+input:focus{outline:0;border-color:var(--accent)}
+input.bon{border-color:var(--ok);background:#F1F8F3}
+input.faux{border-color:var(--ko);background:#FBF2F2}
+.ligne-reponse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ligne-reponse .unite{font-size:14.5px;color:var(--gris-moyen)}
+.reserve{display:flex;flex-wrap:wrap;gap:9px;padding:16px;background:#fff;border:1.5px dashed var(--accent);
+ border-radius:10px;min-height:64px;align-content:flex-start}
+.jeton{background:var(--prune-clair);border:1.5px solid var(--accent);color:var(--prune-fonce);
+ padding:8px 13px;border-radius:20px;font-size:14.3px;font-weight:700;cursor:grab;line-height:1.35}
+.jeton.actif{background:var(--prune);color:#fff;border-color:var(--prune-fonce);box-shadow:0 0 0 3px rgba(140,30,112,.18)}
+.jeton.bon{background:#EAF5EE;border-color:var(--ok);color:#1E5334}
+.jeton.faux{background:#FBF2F2;border-color:var(--ko);color:#8C2626}
+.zones{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.zone{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 14px;min-height:120px}
+.zone.survol{border-color:var(--prune);background:#FDF7FB}
+.zone h4{margin:0 0 4px;font-family:Georgia,serif;font-size:15.5px;color:var(--prune-fonce)}
+.zone .desc{font-size:12.7px;color:var(--gris-moyen);margin:0 0 10px;line-height:1.4}
+.zone .depot{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.aide{font-size:13.6px;color:var(--gris-moyen);margin-top:10px;font-style:italic}
+footer.pied{text-align:center;font-size:12.4px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:560px){h1{font-size:22px}.carte{padding:16px 15px}.wrap{padding:0 13px 44px}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Bloc 2 <span>/</span> Journée 4 — Module 5</div><h1>Exercice d'entraînement — module 5</h1><p class="sous">3 activités · le dispositif de contrôle · non noté, rien à déposer · environ 18 min</p>
+</div></header>
+<div class="wrap">
+<div class="consigne"><b>🎯 Exercice d'entraînement.</b> Dernier exercice de la journée 4. Trois activités : attribuer huit missions à leur échelon, trancher huit situations, vérifier six affirmations. Le point décisif : <b>l'arrêté du 3 novembre 2014 ne s'applique pas aux IOBSP — il les atteint</b>. Aucune note n'est conservée et rien n'est à déposer.</div>
+<div class="progression"><i id="jauge"></i></div>
+<div class="compteur" id="compteur">0 / 22 réponses</div>
+<div class="carte"><span class="etiq">Activité 1 — Quatre échelons</span><div class="scenario">Huit missions, quatre intervenants. Attribuez chacune à celui qui l'exerce.</div><div class="reserve" id="reserve"><div class="jeton" draggable="true" data-id="j1">Tenir le registre unique et immatriculer les intermédiaires</div><div class="jeton" draggable="true" data-id="j2">Publier un registre consultable en ligne par tout client</div><div class="jeton" draggable="true" data-id="j3">Assujettir à son contrôle tout intermédiaire en opérations de banque</div><div class="jeton" draggable="true" data-id="j4">Prononcer la radiation du registre au titre de l&#x27;article L. 612-41</div><div class="jeton" draggable="true" data-id="j5">Agréer les associations professionnelles et pouvoir leur retirer l&#x27;agrément</div><div class="jeton" draggable="true" data-id="j6">Contrôler les publicités et l&#x27;information précontractuelle au regard du code de la consommation</div><div class="jeton" draggable="true" data-id="j7">Vérifier chaque année l&#x27;honorabilité, la RC professionnelle et la formation continue de ses adhérents</div><div class="jeton" draggable="true" data-id="j8">Mettre un service de médiation à disposition de ses membres</div></div><p class="aide">Faites glisser les étiquettes, ou touchez une étiquette puis la colonne.</p><div class="zones"><div class="zone" data-zone="ass"><h4>Association professionnelle</h4><p class="desc">Vérifie et accompagne</p><div class="depot"></div></div><div class="zone" data-zone="ori"><h4>ORIAS</h4><p class="desc">Immatricule</p><div class="depot"></div></div><div class="zone" data-zone="acp"><h4>ACPR</h4><p class="desc">Contrôle et sanctionne</p><div class="depot"></div></div><div class="zone" data-zone="dgc"><h4>DGCCRF</h4><p class="desc">Surveille les pratiques</p><div class="depot"></div></div></div><div class="fb" id="fbT"></div></div>
+<div class="carte"><span class="etiq">Activité 2 — Huit situations</span><div class="scenario">Quatre d'entre elles portent sur le point le plus délicat de la journée.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un IOBSP est-il assujetti à l&#x27;arrêté du 3 novembre 2014 relatif au contrôle interne ?</p><ul class="opts"><li><label id="cl0_0"><input type="radio" name="ca0" value="0"><span>Oui, comme tout professionnel du secteur bancaire</span></label></li><li><label id="cl0_1"><input type="radio" name="ca0" value="1"><span>Non : son article 1er vise les établissements, non les intermédiaires</span></label></li><li><label id="cl0_2"><input type="radio" name="ca0" value="2"><span>Oui, s&#x27;il est courtier</span></label></li><li><label id="cl0_3"><input type="radio" name="ca0" value="3"><span>Oui, au-delà de dix collaborateurs</span></label></li></ul><div class="fb" id="fca0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Comment cet arrêté atteint-il alors les intermédiaires ?</p><ul class="opts"><li><label id="cl1_0"><input type="radio" name="ca1" value="0"><span>Par une extension jurisprudentielle</span></label></li><li><label id="cl1_1"><input type="radio" name="ca1" value="1"><span>Par la position ACPR 2013-P-01, qui fait le lien avec l&#x27;externalisation et le contrôle interne de l&#x27;établissement</span></label></li><li><label id="cl1_2"><input type="radio" name="ca1" value="2"><span>Par la loi du 8 avril 2021</span></label></li><li><label id="cl1_3"><input type="radio" name="ca1" value="3"><span>Il ne les atteint pas du tout</span></label></li></ul><div class="fb" id="fca1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un mandataire non exclusif agit de manière durable et habituelle pour une banque. Comment est-il appréhendé par la position 2013-P-01 ?</p><ul class="opts"><li><label id="cl2_0"><input type="radio" name="ca2" value="0"><span>Comme un simple apporteur, hors du dispositif</span></label></li><li><label id="cl2_1"><input type="radio" name="ca2" value="1"><span>Comme relevant de l&#x27;externalisation de prestations de services essentielles, au sens des points q et r de l&#x27;article 10</span></label></li><li><label id="cl2_2"><input type="radio" name="ca2" value="2"><span>Comme un établissement assujetti à part entière</span></label></li><li><label id="cl2_3"><input type="radio" name="ca2" value="3"><span>Comme un salarié de la banque</span></label></li></ul><div class="fb" id="fca2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un courtier conteste la demande de procédures et de reporting que lui adresse une banque partenaire. Que lui répondez-vous ?</p><ul class="opts"><li><label id="cl3_0"><input type="radio" name="ca3" value="0"><span>Il a tort : l&#x27;arrêté du 3 novembre 2014 lui est directement applicable</span></label></li><li><label id="cl3_1"><input type="radio" name="ca3" value="1"><span>Il a raison sur le fondement, mais la banque reste responsable des opérations qu&#x27;elle enregistre, y compris celles qu&#x27;il apporte</span></label></li><li><label id="cl3_2"><input type="radio" name="ca3" value="2"><span>Il a raison, la banque ne peut rien lui demander</span></label></li><li><label id="cl3_3"><input type="radio" name="ca3" value="3"><span>Il doit saisir l&#x27;ORIAS pour trancher</span></label></li></ul><div class="fb" id="fca3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Qui doit adhérer à une association professionnelle agréée ?</p><ul class="opts"><li><label id="cl4_0"><input type="radio" name="ca4" value="0"><span>Tous les IOBSP, quelle que soit leur catégorie</span></label></li><li><label id="cl4_1"><input type="radio" name="ca4" value="1"><span>Les courtiers en opérations de banque et en services de paiement et leurs mandataires</span></label></li><li><label id="cl4_2"><input type="radio" name="ca4" value="2"><span>Les seuls mandataires exclusifs d&#x27;établissements</span></label></li><li><label id="cl4_3"><input type="radio" name="ca4" value="3"><span>Aucun : l&#x27;adhésion est facultative</span></label></li></ul><div class="fb" id="fca4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Le secret professionnel des personnels d&#x27;une association professionnelle agréée est-il opposable à l&#x27;ACPR ?</p><ul class="opts"><li><label id="cl5_0"><input type="radio" name="ca5" value="0"><span>Oui, sans exception</span></label></li><li><label id="cl5_1"><input type="radio" name="ca5" value="1"><span>Non : il n&#x27;est opposable ni à l&#x27;ORIAS ni à l&#x27;ACPR</span></label></li><li><label id="cl5_2"><input type="radio" name="ca5" value="2"><span>Oui, sauf en cas de procédure pénale</span></label></li><li><label id="cl5_3"><input type="radio" name="ca5" value="3"><span>La question ne se pose pas : ils ne sont pas tenus au secret</span></label></li></ul><div class="fb" id="fca5"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;ORIAS peut-il prononcer une sanction disciplinaire contre un intermédiaire ?</p><ul class="opts"><li><label id="cl6_0"><input type="radio" name="ca6" value="0"><span>Oui, il peut le radier du registre à titre de sanction</span></label></li><li><label id="cl6_1"><input type="radio" name="ca6" value="1"><span>Non : il immatricule et publie ; le contrôle et la sanction disciplinaire relèvent de l&#x27;ACPR</span></label></li><li><label id="cl6_2"><input type="radio" name="ca6" value="2"><span>Oui, après avis de l&#x27;ACPR</span></label></li><li><label id="cl6_3"><input type="radio" name="ca6" value="3"><span>Oui, mais seulement l&#x27;avertissement</span></label></li></ul><div class="fb" id="fca6"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Quel est le troisième niveau de contrôle au sens de l&#x27;article 12 de l&#x27;arrêté du 3 novembre 2014 ?</p><ul class="opts"><li><label id="cl7_0"><input type="radio" name="ca7" value="0"><span>L&#x27;autocontrôle par les opérationnels</span></label></li><li><label id="cl7_1"><input type="radio" name="ca7" value="1"><span>La vérification de conformité par des personnes distinctes</span></label></li><li><label id="cl7_2"><input type="radio" name="ca7" value="2"><span>Le contrôle périodique exercé par une fonction indépendante</span></label></li><li><label id="cl7_3"><input type="radio" name="ca7" value="3"><span>Le contrôle de l&#x27;ACPR sur pièces</span></label></li></ul><div class="fb" id="fca7"></div></div></div>
+<div class="carte"><span class="etiq">Activité 3 — Vrai ou faux</span><div class="scenario">Six affirmations sur le dispositif de contrôle.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;arrêté du 3 novembre 2014 impose directement aux IOBSP un dispositif de contrôle interne.</p><ul class="opts"><li><label id="vl0_1"><input type="radio" name="vf0" value="1"><span>Vrai</span></label></li><li><label id="vl0_0"><input type="radio" name="vf0" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;article 12 de l&#x27;arrêté du 3 novembre 2014 a été modifié récemment.</p><ul class="opts"><li><label id="vl1_1"><input type="radio" name="vf1" value="1"><span>Vrai</span></label></li><li><label id="vl1_0"><input type="radio" name="vf1" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;adhésion à une association professionnelle agréée conditionne l&#x27;immatriculation à l&#x27;ORIAS des courtiers.</p><ul class="opts"><li><label id="vl2_1"><input type="radio" name="vf2" value="1"><span>Vrai</span></label></li><li><label id="vl2_0"><input type="radio" name="vf2" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Les associations professionnelles sont agréées par l&#x27;ORIAS.</p><ul class="opts"><li><label id="vl3_1"><input type="radio" name="vf3" value="1"><span>Vrai</span></label></li><li><label id="vl3_0"><input type="radio" name="vf3" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;ACPR et la DGCCRF peuvent s&#x27;intéresser au même document.</p><ul class="opts"><li><label id="vl4_1"><input type="radio" name="vf4" value="1"><span>Vrai</span></label></li><li><label id="vl4_0"><input type="radio" name="vf4" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Lors d&#x27;un contrôle, les dossiers clients sont examinés avant les supports commerciaux.</p><ul class="opts"><li><label id="vl5_1"><input type="radio" name="vf5" value="1"><span>Vrai</span></label></li><li><label id="vl5_0"><input type="radio" name="vf5" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv5"></div></div></div>
+ <div class="bilan" id="bilan">
+  <div class="tete" id="bilan-tete"><div class="pct" id="bilan-pct">0 %</div><div class="lib" id="bilan-lib"></div></div>
+  <div class="corps" id="bilan-corps"></div>
+ </div>
+ <div class="barre-actions">
+  <button class="principal" id="btn-valider">Vérifier mes réponses</button>
+  <button class="secondaire" id="btn-refaire">Refaire l'exercice</button>
+ </div>
+</div>
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+function palier(p){
+  if(p>=90) return {lib:'Excellent', c:'#2F7A4F'};
+  if(p>=70) return {lib:'Validé', c:'#3F7A5E'};
+  if(p>=50) return {lib:'À consolider', c:'#B5852A'};
+  return {lib:'À retravailler', c:'#B23B3B'};
+}
+function afficherBilan(bon,total,texte){
+  var p = total? Math.round(bon*100/total):0, pa=palier(p);
+  document.getElementById('bilan-tete').style.background=pa.c;
+  document.getElementById('bilan-pct').textContent=p+' %';
+  document.getElementById('bilan-lib').textContent=pa.lib+' — '+bon+' / '+total;
+  document.getElementById('bilan-corps').innerHTML=texte;
+  var b=document.getElementById('bilan'); b.classList.add('on');
+  b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+var JZ={"j1": "ori", "j2": "ori", "j3": "acp", "j4": "acp", "j5": "acp", "j6": "dgc", "j7": "ass", "j8": "ass"}, JL={"j1": "Tenir le registre unique et immatriculer les intermédiaires", "j2": "Publier un registre consultable en ligne par tout client", "j3": "Assujettir à son contrôle tout intermédiaire en opérations de banque", "j4": "Prononcer la radiation du registre au titre de l'article L. 612-41", "j5": "Agréer les associations professionnelles et pouvoir leur retirer l'agrément", "j6": "Contrôler les publicités et l'information précontractuelle au regard du code de la consommation", "j7": "Vérifier chaque année l'honorabilité, la RC professionnelle et la formation continue de ses adhérents", "j8": "Mettre un service de médiation à disposition de ses membres"}, JE={"j1": "L'ORIAS, au titre de l'article L. 546-1. Il immatricule et publie — il ne contrôle pas l'activité quotidienne.", "j2": "L'ORIAS également. C'est pourquoi l'article R. 519-20 impose de communiquer son numéro.", "j3": "L'ACPR. Le II de l'article L. 612-2 vise notamment les intermédiaires.", "j4": "La commission des sanctions de l'ACPR. L'ORIAS immatricule, il ne radie pas disciplinairement.", "j5": "L'ACPR encore, au titre de l'article R. 519-13.", "j6": "La DGCCRF. Elle prononce également les amendes administratives du livre III.", "j7": "L'association professionnelle agréée, au titre de ses missions de vérification.", "j8": "L'association professionnelle agréée, au titre de ses missions d'accompagnement."}, ZL={"ass": "Association professionnelle", "ori": "ORIAS", "acp": "ACPR", "dgc": "DGCCRF"}, CS=[{"c": 1, "e": "C'est le point que la plupart des supports présentent à l'envers. L'arrêté vise les établissements de crédit, sociétés de financement, entreprises d'investissement, établissements de paiement et de monnaie électronique. L'IOBSP n'y figure pas.", "opts": ["Oui, comme tout professionnel du secteur bancaire", "Non : son article 1er vise les établissements, non les intermédiaires", "Oui, s'il est courtier", "Oui, au-delà de dix collaborateurs"]}, {"c": 1, "e": "La position retient que le mandataire entre dans le périmètre de l'externalisation des prestations de services essentielles ; pour le courtier, les opérations conclues par son intermédiaire relèvent du dispositif de contrôle interne de l'établissement.", "opts": ["Par une extension jurisprudentielle", "Par la position ACPR 2013-P-01, qui fait le lien avec l'externalisation et le contrôle interne de l'établissement", "Par la loi du 8 avril 2021", "Il ne les atteint pas du tout"]}, {"c": 1, "e": "L'établissement doit donc l'encadrer contractuellement, le contrôler et obtenir des informations sur son activité.", "opts": ["Comme un simple apporteur, hors du dispositif", "Comme relevant de l'externalisation de prestations de services essentielles, au sens des points q et r de l'article 10", "Comme un établissement assujetti à part entière", "Comme un salarié de la banque"]}, {"c": 1, "e": "Le courtier, mandaté par le client, n'entre pas dans le périmètre de l'externalisation. Mais les opérations conclues par son intermédiaire relèvent du dispositif de contrôle interne de l'établissement. La formule juste : l'arrêté ne lui est pas applicable, mais il l'atteint.", "opts": ["Il a tort : l'arrêté du 3 novembre 2014 lui est directement applicable", "Il a raison sur le fondement, mais la banque reste responsable des opérations qu'elle enregistre, y compris celles qu'il apporte", "Il a raison, la banque ne peut rien lui demander", "Il doit saisir l'ORIAS pour trancher"]}, {"c": 1, "e": "C'est l'apport de la loi n° 2021-402 du 8 avril 2021. L'adhésion conditionne l'immatriculation à l'ORIAS depuis le 1er avril 2022, et le dispositif a été déclaré conforme à la Constitution par la décision n° 2022-1015 QPC du 21 octobre 2022.", "opts": ["Tous les IOBSP, quelle que soit leur catégorie", "Les courtiers en opérations de banque et en services de paiement et leurs mandataires", "Les seuls mandataires exclusifs d'établissements", "Aucun : l'adhésion est facultative"]}, {"c": 1, "e": "Ils sont bien tenus au secret professionnel, sous les peines prévues par le code pénal. Mais ce secret n'est opposable ni à l'ORIAS ni à l'ACPR : ce que l'association constate peut remonter.", "opts": ["Oui, sans exception", "Non : il n'est opposable ni à l'ORIAS ni à l'ACPR", "Oui, sauf en cas de procédure pénale", "La question ne se pose pas : ils ne sont pas tenus au secret"]}, {"c": 1, "e": "L'ORIAS tient une porte d'entrée. La radiation du registre à titre de sanction relève de la commission des sanctions de l'ACPR, au titre de l'article L. 612-41.", "opts": ["Oui, il peut le radier du registre à titre de sanction", "Non : il immatricule et publie ; le contrôle et la sanction disciplinaire relèvent de l'ACPR", "Oui, après avis de l'ACPR", "Oui, mais seulement l'avertissement"]}, {"c": 2, "e": "Le premier niveau est l'autocontrôle par les opérationnels, le deuxième la vérification par des personnes distinctes, le troisième le contrôle périodique par une fonction indépendante — l'audit interne. Le contrôle de l'ACPR est externe, il n'est pas un niveau du contrôle interne.", "opts": ["L'autocontrôle par les opérationnels", "La vérification de conformité par des personnes distinctes", "Le contrôle périodique exercé par une fonction indépendante", "Le contrôle de l'ACPR sur pièces"]}], VF=[{"r": false, "e": "Faux, et c'est le piège central du module. Son article 1er vise les établissements de crédit, sociétés de financement, entreprises d'investissement, établissements de paiement et de monnaie électronique. L'IOBSP n'y figure pas.", "ref": "arrêté du 3 novembre 2014, art. 1er"}, {"r": true, "e": "Exact. Sa rédaction en vigueur résulte d'un arrêté du 29 juillet 2026, applicable depuis le 2 août 2026. Tout support antérieur est périmé sur ce point.", "ref": "arrêté du 29 juillet 2026"}, {"r": true, "e": "Exact, depuis le 1er avril 2022. Le dispositif, créé par la loi du 8 avril 2021, a été déclaré conforme à la Constitution par la décision n° 2022-1015 QPC du 21 octobre 2022.", "ref": "loi n° 2021-402 et art. L. 519-11 C. mon. fin."}, {"r": false, "e": "Faux. Elles sont agréées par l'ACPR, qui vérifie leur représentativité, la compétence et l'honorabilité de leurs dirigeants, l'impartialité de leur gouvernance et leur aptitude à assurer leurs missions — et qui peut leur retirer l'agrément.", "ref": "art. R. 519-13 C. mon. fin."}, {"r": true, "e": "Exact. L'ACPR examinera la conformité de la pratique professionnelle au code monétaire et financier, la DGCCRF celle de l'information au code de la consommation. Deux codes, deux autorités, un seul document — et un cumul possible.", "ref": "C. mon. fin. et C. consom."}, {"r": false, "e": "Faux en pratique. Les supports — publicités, plaquettes, site, courriels — sont examinés en premier, parce qu'ils sont visibles sans rien demander. Le défaut des mentions de l'article R. 519-24 est le manquement le plus facile à constater.", "ref": "art. R. 519-24 C. mon. fin."}];
+var NJ=Object.keys(JZ).length, valide=false, actif=null;
+var TOTAL = NJ + CS.length + VF.length;
+function placesJ(){ return document.querySelectorAll('.zone .depot .jeton').length; }
+function progresse(){
+  var n = placesJ();
+  for(var i=0;i<CS.length;i++){ if(document.querySelector('input[name="ca'+i+'"]:checked')) n++; }
+  for(var m=0;m<VF.length;m++){ if(document.querySelector('input[name="vf'+m+'"]:checked')) n++; }
+  document.getElementById('jauge').style.width = Math.round(n*100/TOTAL)+'%';
+  document.getElementById('compteur').textContent = n+' / '+TOTAL+' réponses';
+  document.getElementById('btn-valider').disabled = (n<TOTAL) || (placesJ()!==NJ) || valide;
+}
+document.querySelectorAll('input[type=radio]').forEach(function(x){ x.addEventListener('change', progresse); });
+function deselect(){ if(actif){ actif.classList.remove('actif'); actif=null; } }
+function deposer(j,c){ if(valide) return; c.appendChild(j); deselect(); progresse(); }
+var res=document.getElementById('reserve');
+document.querySelectorAll('.jeton').forEach(function(j){
+  j.addEventListener('click', function(e){
+    if(valide) return; e.stopPropagation();
+    if(actif && actif!==j){
+      var c=j.parentElement;
+      if(c.classList.contains('depot')||c.classList.contains('reserve')){ deposer(actif,c); return; }
+    }
+    if(j.parentElement.classList.contains('depot')){ deposer(j,res); return; }
+    if(actif===j){ deselect(); return; }
+    deselect(); actif=j; j.classList.add('actif');
+  });
+  j.addEventListener('dragstart', function(e){
+    if(valide){ e.preventDefault(); return; }
+    actif=j; e.dataTransfer.setData('text/plain', j.dataset.id);
+  });
+});
+document.querySelectorAll('.zone').forEach(function(z){
+  var dep=z.querySelector('.depot');
+  z.addEventListener('dragover', function(e){ if(!valide){ e.preventDefault(); z.classList.add('survol'); } });
+  z.addEventListener('dragleave', function(){ z.classList.remove('survol'); });
+  z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('survol'); if(actif) deposer(actif,dep); });
+  z.addEventListener('click', function(){ if(actif) deposer(actif,dep); });
+});
+res.addEventListener('dragover', function(e){ if(!valide) e.preventDefault(); });
+res.addEventListener('drop', function(e){ e.preventDefault(); if(actif) deposer(actif,res); });
+res.addEventListener('click', function(){ if(actif) deposer(actif,res); });
+document.body.addEventListener('click', deselect);
+
+document.getElementById('btn-valider').addEventListener('click', function(e){
+  e.stopPropagation();
+  if(valide) return; valide=true; deselect();
+  var bon=0, bonJ=0, li='';
+  Object.keys(JZ).forEach(function(id){
+    var j=document.querySelector('.jeton[data-id="'+id+'"]');
+    var z=j.closest('.zone'), juste = z && z.dataset.zone===JZ[id];
+    j.classList.add(juste?'bon':'faux'); j.setAttribute('draggable','false');
+    if(juste) bonJ++; else li += '<li><b>'+JL[id]+'</b> → '+ZL[JZ[id]]+'. '+JE[id]+'</li>';
+  });
+  bon += bonJ;
+  var ft=document.getElementById('fbT');
+  ft.innerHTML='<span class="verdict">'+(bonJ===NJ?'✓ Chaque mission à son échelon':'✗ '+bonJ+' / '+NJ+' bien attribuées')+'</span>'
+    + (li ? '<b>À corriger :</b><ul style="margin:8px 0 0;padding-left:20px">'+li+'</ul>'
+          : 'L\'association vérifie, l\'ORIAS immatricule, l\'ACPR contrôle et sanctionne, la DGCCRF surveille les pratiques.');
+  ft.className='fb on '+(bonJ===NJ?'j':'n');
+  for(var i=0;i<CS.length;i++){
+    var ch=document.querySelector('input[name="ca'+i+'"]:checked');
+    var idx=ch?parseInt(ch.value,10):-1, juste3=(idx===CS[i].c);
+    if(juste3) bon++;
+    document.getElementById('cl'+i+'_'+CS[i].c).classList.add('bonne');
+    if(!juste3 && idx>=0) document.getElementById('cl'+i+'_'+idx).classList.add('mauvaise');
+    document.querySelectorAll('input[name="ca'+i+'"]').forEach(function(r){ r.disabled=true; });
+    var f3=document.getElementById('fca'+i);
+    var h3='<span class="verdict">'+(juste3?'✓ Exact':'✗ Inexact')+'</span>';
+    if(!juste3) h3 += '<div style="margin-bottom:6px"><b>Réponse attendue :</b> '+CS[i].opts[CS[i].c]+'</div>';
+    f3.innerHTML = h3 + CS[i].e;
+    f3.className='fb on '+(juste3?'j':'n');
+  }
+  for(var m=0;m<VF.length;m++){
+    var ch2=document.querySelector('input[name="vf'+m+'"]:checked');
+    var rep=ch2?(ch2.value==='1'):null, juste4=(rep===VF[m].r);
+    if(juste4) bon++;
+    document.getElementById('vl'+m+'_'+(VF[m].r?1:0)).classList.add('bonne');
+    if(!juste4 && ch2) document.getElementById('vl'+m+'_'+ch2.value).classList.add('mauvaise');
+    document.querySelectorAll('input[name="vf'+m+'"]').forEach(function(r){ r.disabled=true; });
+    var f4=document.getElementById('fv'+m);
+    f4.innerHTML='<span class="verdict">'+(juste4?'✓ Exact':'✗ Inexact')+'</span>'+VF[m].e
+               +'<span class="ref">'+VF[m].ref+'</span>';
+    f4.className='fb on '+(juste4?'j':'n');
+  }
+  document.getElementById('btn-valider').disabled=true;
+  document.getElementById('btn-valider').textContent='Atelier validé';
+  afficherBilan(bon, TOTAL,
+    'Dernier exercice de la journée 4. La formule à emporter : <b>l\'arrêté du 3 novembre 2014 ne vous est pas '
+    + 'applicable, mais il vous atteint</b> — la contrainte vient du texte qui vise votre partenaire. Et la '
+    + 'distinction à tenir : <b>le mandataire relève de l\'externalisation, le courtier n\'en relève pas</b>. '
+    + 'Quand les trois activités passent sans hésitation, enchaînez sur le <b>QCM du module 5</b>.');
+});
+progresse();
+
+document.getElementById('btn-refaire').addEventListener('click',function(){ location.reload(); });
+</script></body></html>
